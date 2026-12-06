@@ -1,6 +1,7 @@
 -- TEDW Course Project - Project Group 6 - LMS activity mart
 -- Query Analyst: analytical SQL evidence.
 -- Run after the shared dimensions and mart fact table are loaded:
+--   psql -d tedw -f sql/mart/21_qa_analytical_sql.sql
 
 \set ON_ERROR_STOP on
 \pset pager off
