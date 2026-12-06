@@ -1,7 +1,7 @@
 -- TEDW Course Project - Project Group 6 - LMS activity mart
 -- Governed semantic metric: LMS event count.
 -- Run after the shared dimensions and mart fact table are loaded:
---   psql -d tedw -f sql/mart/02_governed_metric.sql
+--   psql -d tedw -f sql/analyst/02_governed_metric.sql
 
 \set ON_ERROR_STOP on
 \pset pager off

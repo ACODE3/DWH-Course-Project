@@ -22,7 +22,7 @@ flowchart LR
     S4[shared.dim_program and dim_college] --> S2
     D1 --> D2
 
-    F --> M[sql/mart/02_governed_metric.sql]
+    F --> M[sql/analyst/02_governed_metric.sql]
     M --> G[mart.v_lms_event_count<br/>governed LMS event-count metric]
     G --> Q
 
