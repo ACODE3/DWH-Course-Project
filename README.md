@@ -1,6 +1,6 @@
 # TEDW office pack: LMS activity (logins, views, submissions)
 
-CSELEC1C Data Warehousing · Course Project: Thomasian Enterprise Data Warehouse · assigned to **Project Group 6**
+CSELEC1C Data Warehousing · Course Project: Thomasian Enterprise Data Warehouse · assigned to **Project Group 5**
 
 Everything your group needs to build this office's data mart is in this folder. Make a new GitHub repository
 for your group, copy this folder into it, and work there. The data is practice data made for this course.
@@ -35,6 +35,9 @@ psql -d tedw -f shared/01_shared_dimensions.sql
 psql -d tedw -f source/01_lms_source.sql
 psql -d tedw
 ```
+
+If your Windows account is not a PostgreSQL role, pass the role you used to create `tedw` explicitly with
+`-U` (for example, `psql -U postgres -d tedw`).
 
 ## LMS ETL Engineer commands
 
@@ -105,6 +108,37 @@ createdb tedw_restore_test
 pg_restore -d tedw_restore_test tedw.backup
 psql -d tedw_restore_test -c "SELECT count(*) FROM mart.fct_lms_event;"
 ```
+
+### Data Steward verification
+
+Run these from the repository root after the corresponding load:
+
+```powershell
+psql -U postgres -d tedw -f sql/steward/02_quality_evidence.sql
+psql -U postgres -d tedw -f sql/mart/90_design_checks.sql
+psql -U postgres -d tedw -f sql/steward/01_row_level_security.sql
+```
+
+After an incremental load, also run:
+
+```powershell
+psql -U postgres -d tedw -f sql/steward/03_incremental_quality_tests.sql
+psql -U postgres -d tedw -f sql/etl/80_event_ts_watermark_check.sql
+```
+
+Run the schema-drift comparison after staging exists and whenever a source schema changes:
+
+```powershell
+psql -U postgres -d tedw -f sql/etl/70_schema_check.sql
+```
+
+The security script must be run by a database administrator. It creates a non-login role for a CCS dean,
+grants read-only access to the LMS fact and that dean's filtered student-key scope, and demonstrates the
+policy with `SET SESSION AUTHORIZATION`. It does not grant direct access to the shared student dimension.
+Use your database administrator role in place of `postgres` if it is named differently. For evidence, save
+the command output; do not commit database backups or credentials. If the rubric requires a separate login,
+create a local `LOGIN` role, grant it membership in `tedw_lms_dean_ccs`, set its password interactively with
+`\password`, and connect using that login; the policy inherits the dean scope through role membership.
 
 Each file prints row counts when it finishes. To start over at any time: `dropdb tedw`, then run the commands again.
 

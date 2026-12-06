@@ -26,14 +26,12 @@ Read it, write your group name and every member's name at the bottom, and put th
 **Changing a shared dimension.** Only the Registrar group applies changes to `shared.dim_student` (its deep-dive topic),
 and only in its own database. The other groups do not need that change to finish.
 
-**Group:** ____________________   **Office:** ____________________
+**Group:** 5   **Office:** LMS Activity Mart
 
-| Member | Role | Signature or typed name | Date |
-|---|---|---|---|
-| | Data Architect | | |
-| | ETL Engineer | | |
-| | Data Steward | | |
-| | Performance Tuner | | |
-| | Query Analyst | | |
+| Angelo Jocel Lopera III | Data Architect | Therd | December 6, 2026 |
+| Vincent Elbert E. Venancio | ETL Engineer | Vincent | December 6, 2026 |
+|Jerold Andre C. De Guzman | Data Steward | Jerold | December 6, 2026 |
+| Jonathan Dwayne A. de Castro | Performance Tuner | Dwayne | December 6, 2026 |
+| John Matthew V. Kong | Query Analyst | JM | December 6, 2026 |
 
 In a 4-member group the Data Architect also covers the Data Steward.
