@@ -10,6 +10,7 @@ What the Data Architect owns, where it is, and which part of the PDF it fills.
 | `star_schema.png` | The star schema picture, for the PDF and for Group 5 | 2.2 |
 | `../02_bus_matrix.md` | The class bus matrix with our row filled in | 2.4 |
 | `../../sql/mart/01_create_mart_tables.sql` | Creates `mart.dim_event_type` (3 rows) and `mart.fct_lms_event` | used by the load |
+| `../../sql/mart/02_governed_metric.sql` | Creates `mart.v_lms_event_count`, the governed LMS event-count view | 5.3 |
 | `../../sql/mart/90_design_checks.sql` | Checks the loaded fact against the design; every number must be 0 | 3.3 |
 
 ## Run
