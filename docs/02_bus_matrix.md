@@ -8,7 +8,7 @@ every dimension your fact table uses, and add your own dimensions in the last co
 | Enrollment (Registrar) | | | | | | | | | |
 | Grading (Grades) | | | | | | | | | |
 | Billing and payments (Student Accounts) | | | | | | | | | |
-| LMS activity (LMS) | | | | | | | | | |
+| LMS activity (LMS) | fct_lms_event | X | X | X | X | X | X | | dim_event_type, hour_of_day (column) |
 | Admissions and scholarships (Admissions) | | | | | | | | | |
 | Facility use (Library) | | | | | | | | | |
 | Retail sales (Campus Store case study) | fct_sales | X | X | | | | | | dim_branch, dim_product, dim_customer |

@@ -1,0 +1,199 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="lms-star-schema" name="Star schema">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;TEDW · Project Group 6 · LMS activity mart: star schema&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="420" y="-40" width="860" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Grain: one row per LMS event (transaction fact) · blue = shared, given dimensions · green = our own dimension · orange = fact" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#444444;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="420" y="-6" width="860" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="fact" value="mart.fct_lms_event" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#E8742A;strokeColor=#B4541A;fontColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="520" y="110" width="340" height="394" as="geometry" />
+        </mxCell>
+        <mxCell id="f_event_key" value="&lt;b&gt;event_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="30" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_date_key" value="date_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="56" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_term_key" value="term_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="82" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_student_key" value="student_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK · row valid on event date&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="108" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_course_key" value="course_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK · -1 for LOGIN&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="134" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_event_type_key" value="event_type_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="160" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_hour" value="hour_of_day&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;0–23&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="186" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_event_id" value="event_id&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;degenerate · UNIQUE&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="212" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_assignment_id" value="assignment_id&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;degenerate · SUBMIT only&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="238" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_event_count" value="&lt;b&gt;event_count&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;measure · always 1&lt;/font&gt;" style="text;strokeColor=none;fillColor=#FCE9DC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="264" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_is_late" value="&lt;b&gt;is_late&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;measure · 1/0, SUBMIT only&lt;/font&gt;" style="text;strokeColor=none;fillColor=#FCE9DC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="290" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_hours_late" value="&lt;b&gt;hours_late&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;measure · SUBMIT only&lt;/font&gt;" style="text;strokeColor=none;fillColor=#FCE9DC;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="316" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_times" value="event_ts, due_ts&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;times&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="342" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="f_audit" value="ingested_at, loaded_at&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;audit · watermark&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="fact" vertex="1">
+          <mxGeometry x="0" y="368" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="date" value="shared.dim_date" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="100" y="40" width="270" height="186" as="geometry" />
+        </mxCell>
+        <mxCell id="d_date_key" value="&lt;b&gt;date_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_full_date" value="full_date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_day" value="day_name, day_of_week" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_month" value="month_name, year_month" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="108" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_flags" value="is_weekend, is_exam_week" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="134" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="d_term_key" value="term_key" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="date" vertex="1">
+          <mxGeometry x="0" y="160" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="term" value="shared.dim_term" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="100" y="270" width="270" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="t_term_key" value="&lt;b&gt;term_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK · 20251, 20252&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="term" vertex="1">
+          <mxGeometry x="0" y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_code" value="term_code, term_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="term" vertex="1">
+          <mxGeometry x="0" y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_year" value="academic_year" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="term" vertex="1">
+          <mxGeometry x="0" y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="t_dates" value="start_date, end_date" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="term" vertex="1">
+          <mxGeometry x="0" y="108" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="etype" value="mart.dim_event_type (our own)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="100" y="450" width="270" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_key" value="&lt;b&gt;event_type_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="etype" vertex="1">
+          <mxGeometry x="0" y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_code" value="event_type_code&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;LOGIN, VIEW, SUBMIT&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="etype" vertex="1">
+          <mxGeometry x="0" y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_name" value="event_type_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="etype" vertex="1">
+          <mxGeometry x="0" y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_course" value="is_course_event" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="etype" vertex="1">
+          <mxGeometry x="0" y="108" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_deadline" value="has_deadline" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="etype" vertex="1">
+          <mxGeometry x="0" y="134" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="student" value="shared.dim_student (SCD Type 2)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="960" y="70" width="310" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s_key" value="&lt;b&gt;student_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="student" vertex="1">
+          <mxGeometry x="0" y="30" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s_id" value="student_id&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;business key&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="student" vertex="1">
+          <mxGeometry x="0" y="56" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s_name" value="full_name, year_level&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;Type 1&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="student" vertex="1">
+          <mxGeometry x="0" y="82" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s_program_key" value="program_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK · Type 2, history kept&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="student" vertex="1">
+          <mxGeometry x="0" y="108" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s_valid" value="valid_from, valid_to, is_current" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="student" vertex="1">
+          <mxGeometry x="0" y="134" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="course" value="shared.dim_course" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="960" y="420" width="310" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="c_key" value="&lt;b&gt;course_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK · -1 = no course&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="course" vertex="1">
+          <mxGeometry x="0" y="30" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_code" value="course_code, course_title" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="course" vertex="1">
+          <mxGeometry x="0" y="56" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_units" value="units" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="course" vertex="1">
+          <mxGeometry x="0" y="82" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c_college_key" value="college_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="course" vertex="1">
+          <mxGeometry x="0" y="108" width="310" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="program" value="shared.dim_program" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1370" y="70" width="270" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="p_key" value="&lt;b&gt;program_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="program" vertex="1">
+          <mxGeometry x="0" y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p_code" value="program_code, program_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="program" vertex="1">
+          <mxGeometry x="0" y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p_college_key" value="college_key&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;FK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="program" vertex="1">
+          <mxGeometry x="0" y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="college" value="shared.dim_college" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#000000;swimlaneFillColor=#FFFFFF;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="1370" y="330" width="270" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="col_key" value="&lt;b&gt;college_key&lt;/b&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;PK&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="college" vertex="1">
+          <mxGeometry x="0" y="30" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="col_code" value="college_code&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7a7a7a&quot;&gt;CCS, CoE, CBA, CAL, CoS&lt;/font&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="college" vertex="1">
+          <mxGeometry x="0" y="56" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="col_name" value="college_name" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=12;" parent="college" vertex="1">
+          <mxGeometry x="0" y="82" width="270" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="f_date_key" target="d_date_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="f_term_key" target="t_term_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="f_event_type_key" target="e_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="f_student_key" target="s_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="f_course_key" target="c_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="s_program_key" target="p_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="student's college (Q1, Q4, dean policy)" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;" parent="1" source="p_college_key" target="col_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" value="course's college (Q3)" style="edgeStyle=entityRelationEdgeStyle;html=1;rounded=0;endArrow=ERmandOne;startArrow=ERmany;endFill=0;startFill=0;strokeColor=#555555;strokeWidth=1.5;fontSize=11;fontColor=#333333;labelBackgroundColor=#FFFFFF;dashed=1;" parent="1" source="c_college_key" target="col_key" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;b&gt;Notes&lt;/b&gt;&lt;br&gt;• Crow's foot = many fact rows; bar = exactly one dimension row.&lt;br&gt;• student_key = the student's row valid on the event date (valid_from ≤ date &amp;lt; valid_to).&lt;br&gt;• A LOGIN belongs to no course, so its course_key is -1.&lt;br&gt;• dim_section is not used: the LMS source has no section column.&lt;br&gt;• Unknown students, unknown event types and future-dated events are rejected, not loaded." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;strokeColor=#BBBBBB;fillColor=#F7F7F7;spacing=10;rounded=1;arcSize=4;" parent="1" vertex="1">
+          <mxGeometry x="960" y="600" width="680" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
