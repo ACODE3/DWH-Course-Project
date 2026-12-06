@@ -24,6 +24,8 @@ SELECT date_key, term_key, student_key, course_key, event_type_key,
        hours_late, event_ts, due_ts, ingested_at
 FROM int.int_lms_events_clean;
 
+\i sql/analyst/02_governed_metric.sql
+
 \i sql/etl/50_audit_full.sql
 
 COMMIT;

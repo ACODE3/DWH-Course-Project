@@ -75,7 +75,7 @@ WHERE NOT EXISTS (
     WHERE s.student_key = f.student_key
 );
 
-SELECT has_table_privilege(current_user, 'shared.dim_student', 'SELECT')
-    AS can_read_student_dimension;
-
 RESET SESSION AUTHORIZATION;
+
+SELECT has_schema_privilege('tedw_lms_dean_ccs', 'shared', 'USAGE')
+    AS can_use_shared_schema;
