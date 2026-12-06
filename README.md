@@ -36,6 +36,76 @@ psql -d tedw -f source/01_lms_source.sql
 psql -d tedw
 ```
 
+## LMS ETL Engineer commands
+
+The ETL scripts are in `sql/etl/`. They implement staging, cleaning, rejects,
+the initial load, incremental loading, reruns, audit checks, and schema drift
+detection for the LMS mart.
+
+### First load
+
+Run these commands from the repository folder:
+
+```powershell
+createdb tedw
+psql -d tedw -f shared/01_shared_dimensions.sql
+psql -d tedw -f source/01_lms_source.sql
+psql -d tedw -f sql/etl/30_full_load.sql
+psql -d tedw -f sql/mart/90_design_checks.sql
+```
+
+The full load should produce a balanced audit record:
+
+```text
+135096 source = 134416 loaded + 80 rejected + 600 duplicate removals
+```
+
+Before applying the change batch, rerun the initial load safely:
+
+```powershell
+psql -d tedw -f sql/etl/60_rerun_full.sql
+```
+
+### Incremental load
+
+Before running file 02, record or display the current watermark:
+
+```powershell
+psql -d tedw -c "SELECT max(ingested_at) FROM mart.fct_lms_event;"
+```
+
+Then apply the change batch and run the incremental ETL:
+
+```powershell
+psql -d tedw -f source/02_lms_changes.sql
+psql -d tedw -f sql/etl/40_incremental_load.sql
+```
+
+The incremental audit is in `audit.load_runs`.
+It reports `inserted_rows` and `updated_rows` separately. The supplied
+change batch contains new and late-arriving events; rerun it once, because
+`source/02_lms_changes.sql` rejects a second application.
+For this supplied batch, the expected result is 4,694 inserts, 0 updates,
+150 duplicate deliveries, and 300 late-arriving events that an `event_ts`
+watermark would miss. The source rows include no changed `event_id` already
+present in the initial fact, so `updated_rows = 0` is expected.
+
+### Testing and recovery checks
+
+```powershell
+psql -d tedw -f sql/mart/90_design_checks.sql
+psql -d tedw -f sql/etl/70_schema_check.sql
+psql -d tedw -f sql/etl/80_event_ts_watermark_check.sql
+psql -d tedw -f sql/mart/90_design_checks.sql
+psql -d tedw -c "SELECT * FROM audit.load_runs ORDER BY load_id;"
+psql -d tedw -c "SELECT test_name,test_type,problem_rows,result FROM audit.test_results ORDER BY test_id;"
+psql -d tedw -c "SELECT reason,count(*) FROM rej.rej_lms_events GROUP BY reason ORDER BY reason;"
+pg_dump -d tedw -Fc -f tedw.backup
+createdb tedw_restore_test
+pg_restore -d tedw_restore_test tedw.backup
+psql -d tedw_restore_test -c "SELECT count(*) FROM mart.fct_lms_event;"
+```
+
 Each file prints row counts when it finishes. To start over at any time: `dropdb tedw`, then run the commands again.
 
 **Rules for the source.** Schema `src` is the office's system. Read from it, never edit it by hand. Only the
