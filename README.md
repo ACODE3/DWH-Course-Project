@@ -140,6 +140,32 @@ the command output; do not commit database backups or credentials. If the rubric
 create a local `LOGIN` role, grant it membership in `tedw_lms_dean_ccs`, set its password interactively with
 `\password`, and connect using that login; the policy inherits the dean scope through role membership.
 
+### Performance Tuner: index, benchmark and recovery drill
+
+Add the Q3 index once, after the first load (the full load uses `TRUNCATE`, which keeps it). Run the
+benchmark three times and read the third run:
+
+```powershell
+psql -U postgres -d tedw -f sql/tuner/02_add_index.sql
+psql -U postgres -d tedw -f sql/tuner/01_q3_benchmark.sql
+psql -U postgres -d tedw -f sql/tuner/03_compare_lecture7.sql
+```
+
+`03_compare_lecture7.sql` also connects to the `lecture7` database from the Lecture 7 lab, so load that first.
+
+Recovery drill on a copy (never on `tedw`). Keep backups one folder up, outside the repository:
+
+```powershell
+pg_dump -U postgres -Fc -d tedw -f ../drill_tedw.dump
+createdb -U postgres tedw_drill
+pg_restore -U postgres -d tedw_drill ../drill_tedw.dump
+psql -U postgres -d tedw_drill -f sql/tuner/04_restore_checklist.sql
+```
+
+The full steps, the timings and what had to be re-created after a one-table restore are in
+`docs/tuner/tuner_evidence.md`. Roles such as `tedw_lms_dean_ccs` are not inside a `pg_dump` file; create them
+first on a new server. On macOS with a `~/.pgpass` file, add `-w -h localhost` to each command.
+
 Each file prints row counts when it finishes. To start over at any time: `dropdb tedw`, then run the commands again.
 
 **Rules for the source.** Schema `src` is the office's system. Read from it, never edit it by hand. Only the
