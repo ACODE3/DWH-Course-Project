@@ -1,6 +1,6 @@
 # 1.1 Office, scope and business questions
 
-**Office:** LMS activity (logins, views, submissions) · **Group:** Project Group 6 · **Owner:** Data Architect
+**Office:** LMS activity (logins, views, submissions) · **Group:** Project Group 5 · **Owner:** Data Architect
 
 ## Scope
 
