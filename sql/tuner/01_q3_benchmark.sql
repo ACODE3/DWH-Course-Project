@@ -1,4 +1,4 @@
--- TEDW Group 5 · LMS mart · Performance Tuner
+-- TEDW Course Project · Project Group 5 · LMS activity mart · Performance Tuner
 -- Checklist 4.1 and 4.2: the plan of business question Q3, before and after tuning.
 -- Q3: What is the late-submission rate of each course? Rank the courses within each college.
 --

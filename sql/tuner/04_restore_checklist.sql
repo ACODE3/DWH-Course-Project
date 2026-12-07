@@ -1,4 +1,4 @@
--- TEDW Group 5 · LMS mart · Performance Tuner
+-- TEDW Course Project · Project Group 5 · LMS activity mart · Performance Tuner
 -- Checklist 6.3: the restore checklist for the recovery drill.
 -- It checks the fact table and everything attached to it, so a restore is finished only when the
 -- checks pass, not when the rows come back (Module 8, Lineage, Backup and Recovery).

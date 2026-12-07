@@ -30,5 +30,7 @@ could break, one question about the grain, one about a dimension, and one sugges
 | Project Group 5 | Project Group 6 |
 | Project Group 6 | Project Group 1 |
 
+**Our group:** Project Group 5 (LMS activity) reviews Project Group 6 (Library and facilities use), and Project Group 4 (Student Accounts) reviews us.
+
 Send your star schema diagram to the group that reviews you through Canvas Inbox, early enough for them to write the
 critique before the submission date. Put the critique you wrote, and the one you received, in your PDF.

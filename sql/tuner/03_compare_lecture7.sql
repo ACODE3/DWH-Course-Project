@@ -1,4 +1,4 @@
--- TEDW Group 5 · LMS mart · Performance Tuner
+-- TEDW Course Project · Project Group 5 · LMS activity mart · Performance Tuner
 -- Checklist 4.3: compare our fact table with the 500,000-row fact table of lecture7_db.sql
 -- (the Joins, Sorting and Memory lab).
 --

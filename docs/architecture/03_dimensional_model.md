@@ -1,6 +1,6 @@
 # 2. Dimensional model and SCD design: LMS activity mart
 
-**Group:** Project Group 6 · **Owner:** Data Architect · **Tables:** `sql/mart/01_create_mart_tables.sql`
+**Group:** Project Group 5 · **Owner:** Data Architect · **Tables:** `sql/mart/01_create_mart_tables.sql`
 
 ## 2.1 Grain and fact type
 
@@ -159,10 +159,10 @@ Numbers are from the first extract (`source/01_lms_source.sql`, 135,096 rows).
 
 ## 2.5 Model critique
 
-We review **Project Group 1 (Library and facilities use)**. **Project Group 5 (Registrar)** reviews us. Send them
+We review **Project Group 6 (Library and facilities use)**. **Project Group 4 (Student Accounts)** reviews us. Send them
 `star_schema.png` through Canvas Inbox.
 
-**Critique we wrote for Group 1** (one sentence each):
+**Critique we wrote for Group 6** (one sentence each):
 
 1. Clear: _..._
 2. Could break: _..._
@@ -170,6 +170,6 @@ We review **Project Group 1 (Library and facilities use)**. **Project Group 5 (R
 4. Question about a dimension: _..._
 5. Suggestion: _..._
 
-**Critique we received from Group 5:**
+**Critique we received from Group 4:**
 
 > _Paste it here when it arrives._

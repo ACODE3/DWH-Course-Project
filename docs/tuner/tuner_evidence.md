@@ -1,6 +1,6 @@
 # Performance Tuner evidence (checklist 4.1 to 4.4 and 6.3)
 
-TEDW Group 5 · LMS activity mart · Performance Tuner
+TEDW Course Project · Project Group 5 · LMS activity mart · Performance Tuner
 
 All commands run from the repository folder on PostgreSQL 18.4 (macOS). Add `-w -U postgres -h localhost`
 (or your own administrator role) to every `psql`, `pg_dump`, `pg_restore` and `createdb` command.

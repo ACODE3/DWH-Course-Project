@@ -1,6 +1,6 @@
 # ADR-001: Kimball dimensional mart on the TEDW bus
 
-**Status:** Accepted · **Date:** 2026-12-06 · **Owner:** Data Architect, Project Group 6 (LMS activity)
+**Status:** Accepted · **Date:** 2026-12-06 · **Owner:** Data Architect, Project Group 5 (LMS activity)
 
 ## Context
 
