@@ -1,4 +1,4 @@
--- TEDW Group 5 · LMS mart · Performance Tuner
+-- TEDW Course Project · Project Group 5 · LMS activity mart · Performance Tuner
 -- Checklist 4.2: one improvement, an index on the fact table.
 --
 -- Run it once, after the full load, from the repository folder:

@@ -1,4 +1,4 @@
--- TEDW Course Project · Project Group 6 · LMS activity mart
+-- TEDW Course Project · Project Group 5 · LMS activity mart
 -- Mart tables, designed by the Data Architect (see docs/architecture/03_dimensional_model.md).
 --
 -- Safe to run again: it creates only what is missing and never deletes data.

@@ -1,4 +1,4 @@
--- TEDW Course Project · Project Group 6 · LMS activity mart
+-- TEDW Course Project · Project Group 5 · LMS activity mart
 -- Design checks, by the Data Architect.
 -- Run after every load of mart.fct_lms_event. Every check prints problem_rows, and every number must be 0.
 --   psql -d tedw -f sql/mart/90_design_checks.sql

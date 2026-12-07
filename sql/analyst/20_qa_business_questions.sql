@@ -1,4 +1,4 @@
--- TEDW Course Project - Project Group 6 - LMS activity mart
+-- TEDW Course Project · Project Group 5 · LMS activity mart
 -- Query Analyst: answers to the five LMS business questions.
 -- Run after the shared dimensions and mart fact table are loaded:
 --   psql -d tedw -f sql/analyst/20_qa_business_questions.sql

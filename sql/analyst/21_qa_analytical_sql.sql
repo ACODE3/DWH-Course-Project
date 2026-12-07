@@ -1,4 +1,4 @@
--- TEDW Course Project - Project Group 6 - LMS activity mart
+-- TEDW Course Project · Project Group 5 · LMS activity mart
 -- Query Analyst: analytical SQL evidence.
 -- Run after the shared dimensions and mart fact table are loaded:
 --   psql -d tedw -f sql/analyst/21_qa_analytical_sql.sql
