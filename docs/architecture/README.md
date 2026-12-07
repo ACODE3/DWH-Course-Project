@@ -28,8 +28,5 @@ psql -d tedw -f sql/mart/90_design_checks.sql
 ```
 
 ## Still to do
-
-- [ ] Send `star_schema.png` to Project Group 4 (Student Accounts) through Canvas Inbox.
-- [ ] Get Project Group 6's (Library) star schema and write our five-sentence critique in `03_dimensional_model.md`.
 - [ ] Paste the critique Project Group 4 (Student Accounts) sends us.
 - [ ] Review the ETL Engineer's pull request against this design and run the design checks.

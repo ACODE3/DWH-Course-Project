@@ -164,11 +164,15 @@ We review **Project Group 6 (Library and facilities use)**. **Project Group 4 (S
 
 **Critique we wrote for Group 6** (one sentence each):
 
-1. Clear: _..._
-2. Could break: _..._
-3. Question about the grain: _..._
-4. Question about a dimension: _..._
-5. Suggestion: _..._
+1. Clear: Splitting the mart into a periodic snapshot (one row per facility per open day) and a factless attendance fact (one row per valid gate tap) keeps the daily facility picture apart from individual student visits, and each grain fits in one sentence.
+
+2. Could break: peak_occupancy is not additive, so a ROLLUP or dashboard that SUMs it across days or facilities will give a meaningless total; it needs MAX or AVG, and that rule should be written next to the column.
+
+3. Grain question: If a student taps more than once in the same visit (for example in and out, or a double tap at the gate), do you get several rows with the same visit_id, and do you then count visits with COUNT(*) or COUNT(DISTINCT visit_id)?
+
+4. Dimension question: shared.dim_date already has is_exam_week and is_weekend, so why copy is_exam_week and day_type into dim_visit_context, and which value wins if the two ever disagree?
+
+5. Suggestion: Define "visits" once as your governed metric (for example COUNT(DISTINCT visit_id) in one view over fct_library_attendance) and add a test that fct_facility_day.visits matches it for every facility and day, so your two facts always reconcile.
 
 **Critique we received from Group 4:**
 
