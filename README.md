@@ -55,7 +55,11 @@ psql -d tedw -f shared/01_shared_dimensions.sql
 psql -d tedw -f source/01_lms_source.sql
 psql -d tedw -f sql/etl/30_full_load.sql
 psql -d tedw -f sql/mart/90_design_checks.sql
+psql -d tedw -f sql/analyst/02_governed_metric.sql
 ```
+
+`02_governed_metric.sql` creates the governed metric view `mart.v_lms_event_count`. Run it once, after the
+first load. The loads empty and refill the fact with `TRUNCATE` and `INSERT`, so the view stays.
 
 The full load should produce a balanced audit record:
 
@@ -86,8 +90,9 @@ psql -d tedw -f sql/etl/40_incremental_load.sql
 
 The incremental audit is in `audit.load_runs`.
 It reports `inserted_rows` and `updated_rows` separately. The supplied
-change batch contains new and late-arriving events; rerun it once, because
-`source/02_lms_changes.sql` rejects a second application.
+change batch contains new and late-arriving events. Apply `source/02_lms_changes.sql` only once: it
+rejects a second application. Running `40_incremental_load.sql` a second time is safe: it finds no rows
+after the watermark, loads nothing, keeps the watermark and records a balanced run with 0 source rows.
 For this supplied batch, the expected result is 4,694 inserts, 0 updates,
 150 duplicate deliveries, and 300 late-arriving events that an `event_ts`
 watermark would miss. The source rows include no changed `event_id` already
