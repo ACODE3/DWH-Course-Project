@@ -176,4 +176,8 @@ We review **Project Group 6 (Library and facilities use)**. **Project Group 4 (S
 
 **Critique we received from Group 4:**
 
-> _Paste it here when it arrives._
+1. *Clear:* Using event_id as a unique identifier for each LMS event, while assigning a warehouse-generated event_key as the surrogate primary key, makes the fact table consistent with the team's key-design convention. Removing duplicate deliveries also ensures that each actual LMS event is counted only once.
+2. *Could break:* The hours_late measure is additive, but summing it across students, courses, or terms may produce a misleading result if users interpret it as an average lateness measure. The design should clearly distinguish total hours late from average hours late, especially when comparing groups with different numbers of submissions.
+3. *Grain question:* Since the fact table stores one row per event_id, is the LMS guaranteed to generate globally unique event IDs across all event types (LOGIN, VIEW, and SUBMIT)? What happens if two different event types share the same ID?
+4. *Dimension question:* Since term_key is already available through dim_date, why is it also stored directly in fct_lms_event? How will the team ensure that the fact's term_key always matches the term associated with its date_key?
+5. *Suggestion:* Add a validation check to sql/mart/90_design_checks.sql that compares the fact table's term_key against shared.dim_date.term_key for every loaded event. Also, consider adding a reconciliation process for rejected unknown_student events so that they can be reprocessed once the corresponding student records become available.

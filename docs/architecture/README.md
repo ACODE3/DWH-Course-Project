@@ -26,7 +26,3 @@ After the ETL Engineer loads the fact:
 ```
 psql -d tedw -f sql/mart/90_design_checks.sql
 ```
-
-## Still to do
-- [ ] Paste the critique Project Group 4 (Student Accounts) sends us.
-- [ ] Review the ETL Engineer's pull request against this design and run the design checks.
