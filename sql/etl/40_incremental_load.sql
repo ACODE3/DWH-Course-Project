@@ -250,7 +250,10 @@ totals AS (
          - (SELECT count(DISTINCT event_id) FROM candidate)) AS duplicate_rows,
         (SELECT inserted_rows FROM etl_incremental_counts) AS inserted_rows,
         (SELECT updated_rows FROM etl_incremental_counts) AS updated_rows,
-        (SELECT max(ingested_at) FROM int.int_lms_events_incremental) AS watermark_after
+        -- An empty batch (for example, running this file a second time) keeps the old watermark,
+        -- so the run is recorded with 0 rows instead of failing on a NULL watermark.
+        coalesce((SELECT max(ingested_at) FROM int.int_lms_events_incremental),
+                 (SELECT watermark_before FROM etl_incremental_state)) AS watermark_after
 )
 UPDATE audit.load_runs l
 SET source_rows = t.source_rows,
